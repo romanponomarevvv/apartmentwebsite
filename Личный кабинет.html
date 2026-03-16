@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - RuApartment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(500deg, #ffffff 0%, #667eea 50%, #d9544d 110%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo-ru {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(500deg, #ffffff 0%, #667eea 50%, #d9544d 110%);
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-apartment {
+            height: 40px;
+            background: white;
+            color: #2c3e50;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffeaa7;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Main Content */
+        .dashboard {
+            margin-top: 100px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid #667eea;
+        }
+
+        .user-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .user-email {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 1rem;
+            text-decoration: none;
+            color: #333;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .sidebar-menu i {
+            margin-right: 0.5rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        /* Dashboard Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        /* Bookings */
+        .bookings-list {
+            margin-bottom: 2rem;
+        }
+
+        .booking-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .booking-image {
+            width: 120px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .booking-details h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .booking-info {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .booking-status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Favorites */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .favorite-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .favorite-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .favorite-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .favorite-info {
+            padding: 1rem;
+        }
+
+        .favorite-info h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .favorite-price {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .favorite-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        /* Forms */
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 2rem 0;
+            margin-top: auto;
+            width: 100%;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffeaa7;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .main-content {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0.5rem 0;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .booking-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-apartment {
+                display: none;
+            }
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo-container">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <div class="logo-ru">Ru</div>
+                            <div class="logo-apartment">Apartment</div>
+                        </div>
+                    </div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="#">Каталог</a></li>
+                    <li><a href="personal-cabinet.html" class="active">Личный кабинет</a></li>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="index.html" class="btn btn-outline">На главную</a>
+                    <a href="#" id="logoutBtn" class="btn btn-primary">Выйти</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <img src="https://via.placeholder.com/100" alt="Аватар" class="user-avatar">
+                <h2 class="user-name">Иван Иванов</h2>
+                <p class="user-email">ivan@example.com</p>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-section="dashboard"><i>📊</i> Обзор</a></li>
+                <li><a href="#" data-section="bookings"><i>📅</i> Мои бронирования</a></li>
+                <li><a href="#" data-section="favorites"><i>❤️</i> Избранное</a></li>
+                <li><a href="#" data-section="profile"><i>👤</i> Профиль</a></li>
+                <li><a href="#" data-section="settings"><i>⚙️</i> Настройки</a></li>
+                <li><a href="#" data-section="support"><i>📞</i> Поддержка</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <h2 class="section-title">Обзор аккаунта</h2>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3>3</h3>
+                        <p>Активных бронирований</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>7</h3>
+                        <p>Всего бронирований</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>12</h3>
+                        <p>Объектов в избранном</p>
+                    </div>
+                </div>
+
+                <div class="recent-bookings">
+                    <h3>Последние бронирования</h3>
+                    <div class="bookings-list">
+                        <div class="booking-item">
+                            <img src="https://via.placeholder.com/400x300" alt="Квартира" class="booking-image">
+                            <div class="booking-details">
+                                <h3>3-комн. квартира на Тверской</h3>
+                                <p class="booking-info">Заезд: 15.05.2023 - Выезд: 20.05.2023</p>
+                                <p class="booking-info">Стоимость: 35 000 ₽</p>
+                            </div>
+                            <span class="booking-status status-confirmed">Подтверждено</span>
+                        </div>
+                        
+                        <div class="booking-item">
+                            <img src="https://via.placeholder.com/400x300" alt="Квартира" class="booking-image">
+                            <div class="booking-details">
+                                <h3>2-комн. квартира на Арбате</h3>
+                                <p class="booking-info">Заезд: 22.05.2023 - Выезд: 25.05.2023</p>
+                                <p class="booking-info">Стоимость: 28 000 ₽</p>
+                            </div>
+                            <span class="booking-status status-pending">На рассмотрении</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings-section" class="content-section">
+                <h2 class="section-title">Мои бронирования</h2>
+                
+                <div class="bookings-list">
+                    <div class="booking-item">
+                        <img src="https://via.placeholder.com/400x300" alt="Квартира" class="booking-image">
+                        <div class="booking-details">
+                            <h3>3-комн. квартира на Тверской</h3>
+                            <p class="booking-info">Заезд: 15.05.2023 - Выезд: 20.05.2023</p>
+                            <p class="booking-info">Адрес: ул. Тверская, д. 15, кв. 42</p>
+                            <p class="booking-info">Стоимость: 35 000 ₽</p>
+                        </div>
+                        <span class="booking-status status-confirmed">Подтверждено</span>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <img src="https://via.placeholder.com/400x300" alt="Квартира" class="booking-image">
+                        <div class="booking-details">
+                            <h3>2-комн. квартира на Арбате</h3>
+                            <p class="booking-info">Заезд: 22.05.2023 - Выезд: 25.05.2023</p>
+                            <p class="booking-info">Адрес: ул. Арбат, д. 28, кв. 17</p>
+                            <p class="booking-info">Стоимость: 28 000 ₽</p>
+                        </div>
+                        <span class="booking-status status-pending">На рассмотрении</span>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <img src="https://via.placeholder.com/400x300" alt="Квартира" class="booking-image">
+                        <div class="booking-details">
+                            <h3>1-комн. квартира на Чистых прудах</h3>
+                            <p class="booking-info">Заезд: 10.04.2023 - Выезд: 15.04.2023</p>
+                            <p class="booking-info">Адрес: Чистопрудный бульвар, д. 12, кв. 5</p>
+                            <p class="booking-info">Стоимость: 22 000 ₽</p>
+                        </div>
+                        <span class="booking-status status-cancelled">Отменено</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Favorites Section -->
+            <section id="favorites-section" class="content-section">
+                <h2 class="section-title">Избранное</h2>
+                
+                <div class="favorites-grid">
+                    <div class="favorite-card">
+                        <img src="https://via.placeholder.com/400x300" alt="Квартира" class="favorite-image">
+                        <div class="favorite-info">
+                            <h3>3-комн. квартира на Тверской</h3>
+                            <p class="favorite-price">35 000 ₽/мес</p>
+                            <p>ул. Тверская, д. 15</p>
+                            <div class="favorite-actions">
+                                <button class="btn btn-primary">Забронировать</button>
+                                <button class="btn btn-outline">Удалить</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="favorite-card">
+                        <img src="https://via.placeholder.com/400x300" alt="Квартира" class="favorite-image">
+                        <div class="favorite-info">
+                            <h3>2-комн. квартира на Арбате</h3>
+                            <p class="favorite-price">28 000 ₽/мес</p>
+                            <p>ул. Арбат, д. 28</p>
+                            <div class="favorite-actions">
+                                <button class="btn btn-primary">Забронировать</button>
+                                <button class="btn btn-outline">Удалить</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="favorite-card">
+                        <img src="https://via.placeholder.com/400x300" alt="Квартира" class="favorite-image">
+                        <div class="favorite-info">
+                            <h3>Студия на Патриарших</h3>
+                            <p class="favorite-price">25 000 ₽/мес</p>
+                            <p>Патриарший пер., д. 8</p>
+                            <div class="favorite-actions">
+                                <button class="btn btn-primary">Забронировать</button>
+                                <button class="btn btn-outline">Удалить</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="content-section">
+                <h2 class="section-title">Профиль</h2>
+                
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="profileName">Имя</label>
+                        <input type="text" id="profileName" value="Иван Иванов">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" value="ivan@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profilePhone">Телефон</label>
+                        <input type="tel" id="profilePhone" value="+7 (999) 123-45-67">
+                    </div>
+                    
+                    <button class="btn btn-primary">Сохранить изменения</button>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <h2 class="section-title">Настройки</h2>
+                
+                <div class="form-section">
+                    <h3>Уведомления</h3>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" checked> Email-уведомления
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" checked> SMS-уведомления
+                        </label>
+                    </div>
+                    
+                    <h3>Безопасность</h3>
+                    <div class="form-group">
+                        <label for="currentPassword">Текущий пароль</label>
+                        <input type="password" id="currentPassword">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newPassword">Новый пароль</label>
+                        <input type="password" id="newPassword">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Подтвердите пароль</label>
+                        <input type="password" id="confirmPassword">
+                    </div>
+                    
+                    <button class="btn btn-primary">Сохранить настройки</button>
+                </div>
+            </section>
+
+            <!-- Support Section -->
+            <section id="support-section" class="content-section">
+                <h2 class="section-title">Поддержка</h2>
+                
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="supportTopic">Тема обращения</label>
+                        <select id="supportTopic">
+                            <option>Техническая проблема</option>
+                            <option>Вопрос по бронированию</option>
+                            <option>Отмена бронирования</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="supportMessage">Сообщение</label>
+                        <textarea id="supportMessage" rows="5" placeholder="Опишите вашу проблему или вопрос"></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary">Отправить запрос</button>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Контактная информация</h3>
+                    <p>Email: support@ruapartment.ru</p>
+                    <p>Телефон: +7 (800) 123-45-67</p>
+                    <p>Часы работы: Пн-Пт с 9:00 до 18:00</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RuApartment</h3>
+                    <p>Лучшая платформа для поиска аренды квартир в РФ</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="#">Каталог</a></li>
+                        <li><a href="personal-cabinet.html">Личный кабинет</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: inforuapartment@mail.ru</p>
+                    <p>Телефон: +7 (999) 123-45-67</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Переключение между разделами
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Убираем активный класс у всех ссылок
+                document.querySelectorAll('.sidebar-menu a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Добавляем активный класс к текущей ссылке
+                this.classList.add('active');
+                
+                // Скрываем все разделы
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Показываем выбранный раздел
+                const sectionId = this.getAttribute('data-section') + '-section';
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Выход из аккаунта
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Вы уверены, что хотите выйти?')) {
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Обработка форм
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Изменения сохранены!');
+            });
+        });
+
+        // Инициализация страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Загрузка данных пользователя (заглушка)
+            console.log('Загрузка данных пользователя...');
+        });
+    </script>
+</body>
+</html>
